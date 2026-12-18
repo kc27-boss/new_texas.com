@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | NEW TEXAS ELECTRONICS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./stlye.css">
+</head>
+
+<body>
+    <a class="visually-hidden-focusable position-fixed top-0 start-0 m-2 p-2 bg-white text-dark rounded"
+        href="#main-content">Skip to main content</a>
+
+    <nav class="navbar navbar-expand-lg bg-white sticky-top" aria-label="Main navigation">
+        <div class="container-xl">
+            <a class="navbar-brand p-0" href="./index.html">
+                <img src="IMGAES\71f02939-be62-45b1-bd4d-25091b70da68.png" class="brand-logo"
+                    alt="New Texas Electronics">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation"
+                aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavigation">
+                <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <a class="nav-link px-lg-3" href="./index.html">Home</a>
+                    <a class="nav-link px-lg-3" href="./SHOP.HTML">Shop</a>
+                    <a class="nav-link px-lg-3 active" aria-current="page" href="./checkout.html">Checkout</a>
+                    <a class="nav-link px-lg-3" href="./contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+
+        <section class="bg-light border-bottom">
+
+            <div class="container-xl">
+
+                <div class="row align-items-center g-5 min-vh-75 py-5">
+
+                    <div class="col-lg-6">
+
+                        <span class="text-primary fw-semibold text-bold">Secure Checkout</span>
+
+                        <h1 class="display-5 fw-bold mt-3">
+                            Complete Your
+                            <span class="text-primary">Order</span>
+                        </h1>
+
+                        <p class="lead mt-3">
+                            Review your delivery details, choose a payment method,
+                            and place your order with New Texas Electronics.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-3 mt-4">
+
+                            <a href="SHOP.HTML" class="btn btn-primary btn-lg">
+                                Continue Shopping
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+
+                            <a href="contact.html" class="btn btn-outline-dark btn-lg">
+                                Need Help?
+                            </a>
+
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-4 mt-4">
+
+                            <span>
+                                <i class="bi bi-check-circle-fill text-dark"></i>
+                                Secure Checkout
+                            </span>
+
+                            <span>
+                                <i class="bi bi-check-circle-fill text-dark"></i>
+                                Local Delivery Support
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-6 text-center mt-4 mt-lg-0">
+
+                        <img src="IMGAES/Custom Business Sign Acrylic Plaque Office Storefront Double-Side Logo Door Plates Flag Shop.jpg"
+                            alt="New Texas Electronics storefront" class="img-fluid rounded-4 shadow-lg">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        <section class="py-5">
+            <div class="container-xl">
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+                            <h4 class="border-bottom pb-2 mb-4">Billing Information</h4>
+
+                            <form id="checkoutForm" action="#" method="post">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="firstName">First Name</label>
+                                        <input id="firstName" type="text" class="form-control" placeholder="First name"
+                                            required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="lastName">Last Name</label>
+                                        <input id="lastName" type="text" class="form-control" placeholder="Last name"
+                                            required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="checkoutEmail">Email Address</label>
+                                        <input id="checkoutEmail" type="email" class="form-control"
+                                            placeholder="example@email.com" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="checkoutPhone">Phone Number</label>
+                                        <input id="checkoutPhone" type="tel" class="form-control"
+                                            placeholder="+256 700 000 000" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label" for="address">Delivery Address</label>
+                                        <input id="address" type="text" class="form-control"
+                                            placeholder="Street, building or area" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="city">District / City</label>
+                                        <input id="city" type="text" class="form-control" placeholder="e.g. Kampala"
+                                            required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="country">Country</label>
+                                        <select id="country" class="form-select" required>
+                                            <option value="">Select Country</option>
+                                            <option selected>Uganda</option>
+                                            <option>Kenya</option>
+                                            <option>Tanzania</option>
+                                            <option>Rwanda</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label" for="orderNotes">Order Notes (Optional)</label>
+                                        <textarea id="orderNotes" class="form-control" rows="4"
+                                            placeholder="Special delivery instructions"></textarea>
+                                    </div>
+                                </div>
+
+                                <hr class="my-4">
+                                <h4 class="border-bottom pb-2 mb-4">Payment Method</h4>
+
+                                <div class="border rounded p-3 mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="payment" id="mobileMoney"
+                                            required>
+                                        <label class="form-check-label fw-semibold" for="mobileMoney">Mobile
+                                            Money</label>
+                                        <p class="text-muted small mb-0 mt-1">MTN Mobile Money / Airtel Money</p>
+                                    </div>
+                                </div>
+                                <div class="border rounded p-3 mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="payment" id="cash">
+                                        <label class="form-check-label fw-semibold" for="cash">Cash on Delivery</label>
+                                        <p class="text-muted small mb-0 mt-1">Pay when your order arrives</p>
+                                    </div>
+                                </div>
+                                <div class="border rounded p-3 mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="payment" id="bank">
+                                        <label class="form-check-label fw-semibold" for="bank">Bank Transfer</label>
+                                        <p class="text-muted small mb-0 mt-1">Pay through a bank transfer</p>
+                                    </div>
+                                </div>
+
+                                <div class="form-check mb-4">
+                                    <input class="form-check-input" type="checkbox" id="terms" required>
+                                    <label class="form-check-label small" for="terms">I agree to the terms and
+                                        conditions.</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Place Order</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+                            <h4 class="border-bottom pb-2 mb-4">Your Order</h4>
+                            <div class="d-flex justify-content-between gap-3 mb-3">
+                                <div>
+                                    <h6 class="fw-bold mb-1">HP EliteBook Laptop</h6><small class="text-muted">Quantity:
+                                        1</small>
+                                </div>
+                                <strong>UGX 1,850,000</strong>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between gap-3 mb-3">
+                                <div>
+                                    <h6 class="fw-bold mb-1">Wireless Headphones</h6><small class="text-muted">Quantity:
+                                        1</small>
+                                </div>
+                                <strong>UGX 120,000</strong>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between gap-3"><span>Subtotal</span><strong>UGX
+                                    1,970,000</strong></div>
+                            <div class="d-flex justify-content-between gap-3"><span>Delivery</span><strong>UGX
+                                    10,000</strong></div>
+                            <hr>
+                            <div class="d-flex justify-content-between gap-3 text-primary fw-bold fs-5">
+                                <span>Total</span><span>UGX 1,980,000</span>
+                            </div>
+                            <div class="alert alert-light border border-dark small mt-4">Our team may contact you to
+                                confirm delivery details.</div>
+                            <a href="./SHOP.HTML" class="btn btn-outline-primary w-100">Continue Shopping</a>
+                            
+                            <aside class="mt-4 rounded-4 border border-primary overflow-hidden"
+                                aria-labelledby="checkout-help-title">
+                                <div class="bg-primary text-white p-3">
+                                    <div class="d-flex align-items-start gap-3">
+                                        <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-white text-primary"
+                                            style="width: 42px; height: 42px; flex: 0 0 42px;">
+                                            <i class="bi bi-shield-check fs-4" aria-hidden="true"></i>
+                                        </span>
+                                        <div>
+                                            <p class="small text-uppercase fw-semibold mb-1">Checkout support</p>
+                                            <h6 class="fw-bold mb-0" id="checkout-help-title">One quick review before you order</h6>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-3">
+                                    <p class="small text-muted mb-3">Review your items, quantities and total above. Your
+                                        delivery details help our team confirm product availability and arrange the next
+                                        steps for your order.</p>
+
+                                    <div class="stack gap-2">
+                                        <div class="d-flex align-items-start gap-3 rounded-3 bg-light p-3">
+                                            <i class="bi bi-box-seam text-primary fs-5" aria-hidden="true"></i>
+                                            <div>
+                                                <h6 class="fw-bold small mb-1">Product availability</h6>
+                                                <p class="small text-muted mb-0">Ask about stock or suitable alternatives.</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-start gap-3 rounded-3 bg-light p-3">
+                                            <i class="bi bi-credit-card text-primary fs-5" aria-hidden="true"></i>
+                                            <div>
+                                                <h6 class="fw-bold small mb-1">Payment options</h6>
+                                                <p class="small text-muted mb-0">Get help with Mobile Money, bank or cash payments.</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-start gap-3 rounded-3 bg-light p-3">
+                                            <i class="bi bi-truck text-primary fs-5" aria-hidden="true"></i>
+                                            <div>
+                                                <h6 class="fw-bold small mb-1">Delivery details</h6>
+                                                <p class="small text-muted mb-0">Check areas, fees and estimated timing.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex flex-column gap-2 mt-3">
+                                        <span class="small text-muted">Questions before placing your order?</span>
+                                        <a href="./contact.html" class="btn btn-primary w-100">
+                                            Contact Support <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </aside>
+                        
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="pb-5">
+            <div class="container-xl">
+                <h2 class="fw-bold text-center mb-4">Find Our Location</h2>
+                <div class="map-section ratio ratio-16x9 rounded-4 shadow-sm overflow-hidden">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3350.7732672103334!2d32.57398407407276!3d0.31522526402951534!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbd04ec408f9d%3A0xf44ed7aa078971b1!2sNew%20Texas%20Electronics%20Uganda%20Ltd!5e1!3m2!1sen!2sug!4v1797361153515!5m2!1sen!2sug"
+                        class="border-0" allowfullscreen="" loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        title="New Texas Electronics location"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-light py-5 mt-5" aria-label="Footer">
+        <div class="container-xl">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <img src="IMGAES\71f02939-be62-45b1-bd4d-25091b70da68.png" class="footer-logo-image mb-3"
+                        alt="New Texas Electronics">
+                    <p style="color: white;">Quality electronics at affordable prices in Uganda.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="./index.html" class="link-light text-decoration-none">Home</a></li>
+                        <li><a href="./SHOP.HTML" class="link-light text-decoration-none">Shop</a></li>
+                        <li><a href="./checkout.html" class="link-light text-decoration-none">Checkout</a></li>
+                        <li><a href="./contact.html" class="link-light text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact</h5>
+                    <p style="color: white;">• Address: Wilson Road, Kampala (Suite TB30, Ground Floor, Titanic Plaza,
+                        Wilson/Johnson Street)</p>
+                    <p style="color: white;">0704349454</p>
+                    <p style="color: white;"> Mugandashawn1@gmail.com</p>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="text-center">
+                <p>&copy; 2026 NEW TEXAS ELECTRONICS. All Rights Reserved.
+
+                </p>
+                <p>@muganda</p><br>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('checkoutForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const paymentMethod = document.querySelector('input[name="payment"]:checked');
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const customerEmail = document.getElementById('checkoutEmail').value.trim();
+            const phone = document.getElementById('checkoutPhone').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const city = document.getElementById('city').value.trim();
+            const country = document.getElementById('country').value;
+            const orderNotes = document.getElementById('orderNotes').value.trim();
+
+            const subject = 'Order / Product Inquiry - NEW TEXAS ELECTRONICS';
+            const body = [
+                'Hello NEW TEXAS ELECTRONICS,',
+                '',
+                'I would like to make an inquiry about placing an order. Please find my details below:',
+                '',
+                'Customer Name: ' + firstName + ' ' + lastName,
+                'Email Address: ' + customerEmail,
+                'Phone Number: ' + phone,
+                'Delivery Address: ' + address,
+                'District / City: ' + city,
+                'Country: ' + country,
+                'Payment Method: ' + (paymentMethod ? paymentMethod.nextElementSibling.textContent.trim() : ''),
+                'Order Notes: ' + (orderNotes || 'None'),
+                '',
+                'Items of interest:',
+                '- HP EliteBook Laptop - Quantity: 1 - UGX 1,850,000',
+                '- Wireless Headphones - Quantity: 1 - UGX 120,000',
+                '',
+                'Please confirm product availability, the final total, delivery details, and the next steps.',
+                '',
+                'Thank you.'
+            ].join('\n');
+
+            const gmailComposeUrl = 'https://mail.google.com/mail/?view=cm&fs=1'
+                + '&to=' + encodeURIComponent('Mugandashawn1@gmail.com')
+                + '&su=' + encodeURIComponent(subject)
+                + '&body=' + encodeURIComponent(body);
+
+            window.location.href = gmailComposeUrl;
+        });
+    </script>
+</body>
+
+</html>

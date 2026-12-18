@@ -1,0 +1,57 @@
+# Bootstrap, CSS, and WhatsApp
+
+## Bootstrap
+
+- `container-xl` — centers content and sets a wide maximum width.
+- `row`, `col`, and `col-*` — create Bootstrap's responsive 12-column grid. For example, `col-6` takes half a row on small screens; `col-md-3` takes a quarter row from the medium breakpoint.
+- `row-cols-2 row-cols-sm-3 row-cols-lg-6` — shows two, three, or six category cards per row depending on screen width.
+- `g-3`, `g-4`, `g-5` — set spacing between grid columns and rows.
+- `d-flex`, `flex-column`, `flex-sm-row`, `flex-wrap` — create flexible layouts that adapt at different screen sizes.
+- `align-items-center`, `align-items-sm-center`, `align-items-lg-center`, `justify-content-between`, `ms-auto`, `mx-auto`, `gap-3`, `gap-4`, `gap-lg-2` — align, center, and space layout items.
+- `navbar`, `navbar-expand-lg`, `navbar-brand`, `navbar-toggler`, `navbar-toggler-icon`, `collapse`, `navbar-collapse`, `navbar-nav`, `nav-link` — build the responsive navigation bar.
+- `card`, `card-body`, `card-title`, `h-100`, `w-100` — create equal-height cards and full-width controls.
+- `btn`, `btn-primary`, `btn-outline-primary`, `btn-outline-dark`, `btn-light`, `btn-lg` — style buttons and links as actions.
+- `ratio`, `ratio-4x3`, `img-fluid`, `object-fit-cover` — control responsive image dimensions and cropping.
+- `rounded`, `rounded-4`, `rounded-top-4`, `rounded-circle` — round corners or make an element circular.
+- `shadow`, `shadow-sm`, `shadow-lg` — add Bootstrap shadows.
+- `position-relative`, `position-fixed`, `sticky-top`, `top-0`, `start-0`, `overflow-hidden` — position or clip elements.
+- `m-2`, `p-0`, `p-2`, `p-4`, `px-lg-3`, `py-5`, `mt-*`, `mb-*`, `my-4` — apply spacing; `*` indicates a Bootstrap spacing size, and `lg` applies at larger screens.
+- `text-primary`, `text-white`, `text-light`, `text-dark`, `text-muted`, `link-light`, `text-center`, `text-uppercase`, `text-decoration-none` — style text color, alignment, casing, and link decoration.
+- `fw-bold`, `fw-semibold`, `lead`, `display-5`, `display-6`, `fs-2` — set text weight and size.
+- `bg-primary`, `bg-light`, `bg-white`, `bg-body-tertiary`, `border-bottom`, `border-0`, `border-secondary` — style backgrounds and borders.
+- `list-unstyled` — removes list markers and default padding.
+- `visually-hidden-focusable` — keeps the skip link hidden until it receives keyboard focus.
+- `active` — marks the current navigation link.
+- `data-bs-toggle="collapse"` and `data-bs-target="#mainNavigation"` — connect the mobile menu button to the collapsible navigation.
+
+## Bootstrap Icons
+
+The Bootstrap Icons stylesheet provides these icon classes:
+
+- `bi bi-whatsapp` — WhatsApp logo.
+- `bi bi-arrow-right` — arrow on a call-to-action button.
+- `bi bi-check-circle-fill` — check mark beside store benefits.
+- `bi bi-cart-plus` — add-to-cart/purchase symbol.
+- `bi bi-truck`, `bi bi-shield-check`, `bi bi-headset`, `bi bi-wallet2` — delivery, quality, support, and payment benefit icons.
+- `bi bi-facebook`, `bi bi-instagram`, `bi bi-tiktok` — footer social icons.
+
+## Custom CSS in `stlye.css`
+
+- `.brand-logo` — sizes the logo in the navigation and keeps its aspect ratio.
+- `.footer-logo-image` — sets the footer logo width.
+- `.card-img-top` — gives product images a consistent height and crops them to fit.
+- `.card-hover` and `.card-hover:hover` — add a short hover lift and shadow to cards.
+- `.card-body` and `.card-body .btn` — arrange card contents vertically and keep the button at the bottom.
+- `h3[id]` — adds scroll offset so a linked shop category title is not hidden at the top.
+- `.whatsapp-float` — fixes the circular WhatsApp button to the lower-right corner.
+- The mobile `@media (max-width: 767.98px)` rule reduces the logo size and moves the floating WhatsApp button inward on small screens.
+- The `@media (prefers-reduced-motion: reduce)` rule disables smooth scrolling and card animation for people who prefer less motion.
+
+## WhatsApp
+
+- The floating button links to `https://wa.me/0767006428?text=Hello%20New%20Texas%20Electronics`. The `wa.me` URL opens a WhatsApp chat; the number and URL-encoded message determine the recipient and prefilled text.
+- `btn btn-primary rounded-circle whatsapp-float shadow` uses Bootstrap for button color, circle shape, and shadow, plus the custom CSS positioning.
+- `target="_blank"` opens the chat in a new tab; `rel="noopener"` prevents the new tab from controlling the original page.
+- `aria-label="Chat with New Texas Electronics on WhatsApp"` provides an accessible name for the icon-only button.
+- `bi bi-whatsapp` displays the WhatsApp icon from Bootstrap Icons.
+- The footer also has a WhatsApp icon link, `https://wa.me/25679296966`, which opens a chat without a prefilled message.

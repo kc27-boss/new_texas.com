@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" role="img" aria-labelledby="title">
+  <title id="title">New Texas Electronics logo</title>
+  <rect width="360" height="96" rx="12" fill="#111111"/>
+  <path d="M20 18h42l-12 60H8z" fill="#d71920"/>
+  <path d="M48 18h31L67 78H36z" fill="#ffffff"/>
+  <text x="94" y="43" fill="#ffffff" font-family="Arial, sans-serif" font-size="30" font-weight="700">NEW TEXAS</text>
+  <text x="94" y="72" fill="#d71920" font-family="Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="3">ELECTRONICS</text>
+</svg>
