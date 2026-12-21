@@ -102,11 +102,11 @@
                 <div class="container-xl">
                     <div class="row g-4">
                         <div class="col-lg-7">
-                            <div class="card border-0 shadow-sm rounded-4 p-4">
+                            <div class="card border-0 shadow-sm rounded-4 p-4 h-100 d-flex flex-column">
                                 <h3 class="fw-bold mb-2">Send Us A Message</h3>
                                 <p class="text-muted mb-4">Fill in the form below.</p>
 
-                                <form id="contactForm" action="#" method="post">
+                                <form id="contactForm" action="#" method="post" class="d-flex flex-column flex-grow-1">
                                     <div class="row g-3">
                                         <div class="col-md-6">
                                             <label class="form-label" for="name">Full Name</label>
@@ -130,16 +130,38 @@
                                             <input id="subject" type="text" class="form-control"
                                                 placeholder="Message subject" required>
                                         </div>
+                                           <div class="col-md-6">
+                                        <label class="form-label" for="city">District / City</label>
+                                        <input id="city" type="text" class="form-control" placeholder="e.g. Kampala"
+                                            required>
+                                    </div>
+                                        <div class="col-md-6">
+                                        <label class="form-label" for="country">Country</label>
+                                        <select id="country" class="form-select" required>
+                                            <option value="">Select Country</option>
+                                            <option selected>Uganda</option>
+                                            <option>Kenya</option>
+                                            <option>Tanzania</option>
+                                            <option>Rwanda</option>
+                                        </select>
+                                    </div>
+
+                                    
+                                        
 
                                         <div class="col-12">
                                             <label class="form-label" for="message">Your Message</label>
-                                            <textarea id="message" class="form-control" rows="6"
+                                            <textarea id="message" class="form-control" rows="10"
                                                 placeholder="Write your message here..." required></textarea>
                                         </div>
-
-                                        <div class="col-12">
-                                            <button type="submit" class="btn btn-primary w-100">Send Message</button>
-                                        </div>
+                                    </div>
+                                    <p class="alert alert-light border border-danger-subtle text-danger text-center small fw-semibold mt-5 mb-0 py-3"
+                                        role="note">
+                                        <i class="bi bi-info-circle-fill me-1" aria-hidden="true"></i>
+                                        Please fill in all above information before submitting.
+                                    </p>
+                                    <div class="mt-auto pt-4">
+                                        <button type="submit" class="btn btn-primary w-100">Send Message</button>
                                     </div>
                                 </form>
                             </div>
@@ -166,6 +188,12 @@
                                     class="btn btn-success w-100" target="_blank" rel="noopener">
                                     <i class="bi bi-whatsapp"></i> Chat on WhatsApp
                                 </a>
+                                <div class="text-center mt-4">
+                                    <img src="./IMGAES/new_texas_feedback_qr.png"
+                                        alt="QR code for New Texas Electronics feedback"
+                                        class="img-fluid rounded-3 d-block mx-auto"
+                                        style="width: min(100%, 380px); height: auto;">
+                                </div>
                             </div>
                         </div>
                     </div>
