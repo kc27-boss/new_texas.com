@@ -55,3 +55,13 @@ The Bootstrap Icons stylesheet provides these icon classes:
 - `aria-label="Chat with New Texas Electronics on WhatsApp"` provides an accessible name for the icon-only button.
 - `bi bi-whatsapp` displays the WhatsApp icon from Bootstrap Icons.
 - The footer also has a WhatsApp icon link, `https://wa.me/25679296966`, which opens a chat without a prefilled message.
+ <a ...>: The HTML anchor tag used to create a hyperlink.
+• class="...": An HTML attribute that applies CSS styles to the element.
+• nav-link: A Bootstrap class that styles the link specifically for a navigation menu (removes standard link underlines, adjusts padding, and sets hover/active states).
+• px-lg-3: A responsive Bootstrap spacing utility class broken down as:
+	• p: Padding (space inside the element).
+	• x: Horizontal axis (both left and right sides).
+	• lg: Large screens only (viewports 992px wide and up).
+	• 3: Size multiplier (1rem, or typically 16px of padding on each side).
+
+Note on Syntax
