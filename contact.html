@@ -28,7 +28,21 @@
             <div class="collapse navbar-collapse" id="mainNavigation">
                 <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
                     <a class="nav-link px-lg-3" href="./index.html">Home</a>
-                    <a class="nav-link px-lg-3" href="./SHOP.HTML">Shop</a>
+                    <div class="nav-item dropdown">
+                        <a class="nav-link px-lg-3 dropdown-toggle" href="./SHOP.HTML" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">Shop</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="./SHOP.HTML">All Products</a></li>
+                            <li><a class="dropdown-item" href="./laptops.html">Laptops</a></li>
+                            <li><a class="dropdown-item" href="./smartphones.html">Smartphones</a></li>
+                            <li><a class="dropdown-item" href="./printers.html">Printers</a></li>
+                            <li><a class="dropdown-item" href="./gaming.html">Gaming</a></li>
+                        </ul>
+                    </div>
+                    <a class="nav-link px-lg-3" href="./cart.html">
+                        <i class="bi bi-cart3"></i> Cart
+                        <span id="cart-count" class="badge bg-primary">0</span>
+                    </a>
                     <a class="nav-link px-lg-3" href="./checkout.html">Checkout</a>
                     <a class="nav-link px-lg-3 active" aria-current="page" href="./contact.html">Contact</a>
                 </div>
