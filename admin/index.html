@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,19 +8,15 @@
 
     <title>Admin Dashboard | NEW TEXAS ELECTRONICS</title>
 
-    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
-
-    <!-- Main CSS -->
     <link rel="stylesheet" href="../stlye.css">
 </head>
 
 <body>
 
     <h1>NEW TEXAS ELECTRONICS ADMIN</h1>
+
     <div class="admin-wrapper">
 
         <!-- SIDEBAR -->
@@ -69,11 +66,11 @@
 
         </aside>
 
-
         <!-- MAIN CONTENT -->
         <main class="admin-main">
 
             <header class="admin-header">
+
                 <div>
                     <h3>Dashboard Overview</h3>
                     <p>Welcome to your business management panel.</p>
@@ -92,6 +89,7 @@
                     </button>
 
                 </div>
+
             </header>
 
             <section class="admin-content">
@@ -128,10 +126,12 @@
                 </div>
 
             </section>
+
             <!-- CUSTOMER INQUIRIES -->
             <section class="admin-content" id="inquiries">
 
                 <div class="d-flex justify-content-between align-items-center mb-4">
+
                     <div>
                         <h4>Customer Inquiries</h4>
                         <p>Messages submitted through your website.</p>
@@ -141,9 +141,11 @@
                         <i class="bi bi-arrow-clockwise"></i>
                         Refresh
                     </button>
+
                 </div>
 
                 <div class="card border-0 shadow-sm">
+
                     <div class="card-body">
 
                         <div class="table-responsive">
@@ -174,16 +176,20 @@
                         </div>
 
                     </div>
+
                 </div>
 
             </section>
+
         </main>
 
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
     <script>
-        // Check admin login before loading dashboard
+
+        // CHECK ADMIN LOGIN
         (async function () {
 
             try {
@@ -205,6 +211,8 @@
 
         })();
 
+
+        // LOGOUT
         document.getElementById("logoutButton").addEventListener("click", async function () {
 
             const button = this;
@@ -236,116 +244,188 @@
 
         });
 
-    </script>
-    <script>
 
-async function loadInquiries() {
+        // LOAD CUSTOMER INQUIRIES
+        async function loadInquiries() {
 
-    const table = document.getElementById("inquiriesTable");
-    const total = document.getElementById("totalInquiries");
-
-    table.innerHTML = `
-        <tr>
-            <td colspan="4" class="text-center">
-                Loading inquiries...
-            </td>
-        </tr>
-    `;
-
-    try {
-
-        const response = await fetch("/api/admin-inquiries", {
-            credentials: "same-origin",
-            cache: "no-store"
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.message || "Unable to load inquiries.");
-        }
-
-        total.textContent = data.total;
-
-        if (data.inquiries.length === 0) {
+            const table = document.getElementById("inquiriesTable");
+            const total = document.getElementById("totalInquiries");
 
             table.innerHTML = `
                 <tr>
-                    <td colspan="4" class="text-center text-muted">
-                        No customer inquiries yet.
+                    <td colspan="4" class="text-center">
+                        Loading inquiries...
                     </td>
                 </tr>
             `;
 
-            return;
+            try {
+
+                const response = await fetch("/api/admin-inquiries", {
+                    credentials: "same-origin",
+                    cache: "no-store"
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Unable to load inquiries.");
+                }
+
+                total.textContent = data.total;
+
+                if (data.inquiries.length === 0) {
+
+                    table.innerHTML = `
+                        <tr>
+                            <td colspan="4" class="text-center text-muted">
+                                No customer inquiries yet.
+                            </td>
+                        </tr>
+                    `;
+
+                    return;
+                }
+
+                table.innerHTML = "";
+
+                data.inquiries.forEach(inquiry => {
+
+                    const row = document.createElement("tr");
+
+                    // NAME
+                    const nameCell = document.createElement("td");
+                    nameCell.textContent = inquiry.name;
+
+                    // EMAIL
+                    const emailCell = document.createElement("td");
+                    emailCell.textContent = inquiry.email;
+
+                    // MESSAGE
+                    const messageCell = document.createElement("td");
+                    messageCell.textContent = inquiry.message;
+
+                    // ACTIONS
+                    const actionCell = document.createElement("td");
+
+                    // VIEW BUTTON
+                    const viewButton = document.createElement("button");
+
+                    viewButton.className = "btn btn-sm btn-primary me-2";
+                    viewButton.innerHTML = '<i class="bi bi-eye"></i> View';
+
+                    viewButton.addEventListener("click", function () {
+
+                        alert(
+                            "Name: " + inquiry.name +
+                            "\nEmail: " + inquiry.email +
+                            "\nPhone: " + (inquiry.phone || "Not provided") +
+                            "\nSubject: " + inquiry.subject +
+                            "\nCity: " + inquiry.city +
+                            "\nCountry: " + inquiry.country +
+                            "\n\nMessage:\n" + inquiry.message
+                        );
+
+                    });
+
+
+                    // DELETE BUTTON
+                    const deleteButton = document.createElement("button");
+
+                    deleteButton.className = "btn btn-sm btn-danger";
+                    deleteButton.innerHTML = '<i class="bi bi-trash"></i> Delete';
+
+                    deleteButton.addEventListener("click", async function () {
+
+                        const confirmDelete = confirm(
+                            "Are you sure you want to delete this inquiry from " +
+                            inquiry.name + "?\n\nThis action cannot be undone."
+                        );
+
+                        if (!confirmDelete) {
+                            return;
+                        }
+
+                        deleteButton.disabled = true;
+                        deleteButton.textContent = "Deleting...";
+
+                        try {
+
+                            const deleteResponse = await fetch(
+                                "/api/admin-delete-inquiry?id=" +
+                                encodeURIComponent(inquiry.id),
+                                {
+                                    method: "DELETE",
+                                    credentials: "same-origin",
+                                    cache: "no-store"
+                                }
+                            );
+
+                            const deleteData = await deleteResponse.json();
+
+                            if (!deleteResponse.ok) {
+                                throw new Error(
+                                    deleteData.message || "Unable to delete inquiry."
+                                );
+                            }
+
+                            alert("Inquiry deleted successfully!");
+
+                            // REFRESH TABLE
+                            await loadInquiries();
+
+                        } catch (error) {
+
+                            alert(error.message);
+
+                            deleteButton.disabled = false;
+                            deleteButton.innerHTML = '<i class="bi bi-trash"></i> Delete';
+
+                        }
+
+                    });
+
+
+                    actionCell.appendChild(viewButton);
+                    actionCell.appendChild(deleteButton);
+
+                    row.appendChild(nameCell);
+                    row.appendChild(emailCell);
+                    row.appendChild(messageCell);
+                    row.appendChild(actionCell);
+
+                    table.appendChild(row);
+
+                });
+
+            } catch (error) {
+
+                table.replaceChildren();
+
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+
+                cell.colSpan = 4;
+                cell.className = "text-center text-danger";
+                cell.textContent = error.message;
+
+                row.appendChild(cell);
+                table.appendChild(row);
+
+            }
+
         }
 
-        table.innerHTML = "";
 
-        data.inquiries.forEach(inquiry => {
+        // REFRESH BUTTON
+        document.getElementById("refreshInquiries")
+            .addEventListener("click", loadInquiries);
 
-            const row = document.createElement("tr");
 
-            const nameCell = document.createElement("td");
-            nameCell.textContent = inquiry.name;
+        // LOAD INQUIRIES WHEN PAGE OPENS
+        loadInquiries();
 
-            const emailCell = document.createElement("td");
-            emailCell.textContent = inquiry.email;
-
-            const messageCell = document.createElement("td");
-            messageCell.textContent = inquiry.message;
-
-            const actionCell = document.createElement("td");
-
-            const viewButton = document.createElement("button");
-            viewButton.className = "btn btn-sm btn-primary";
-            viewButton.textContent = "View";
-
-            viewButton.addEventListener("click", function() {
-
-                alert(
-                    "Name: " + inquiry.name +
-                    "\nEmail: " + inquiry.email +
-                    "\nPhone: " + (inquiry.phone || "Not provided") +
-                    "\nSubject: " + inquiry.subject +
-                    "\nCity: " + inquiry.city +
-                    "\nCountry: " + inquiry.country +
-                    "\n\nMessage:\n" + inquiry.message
-                );
-
-            });
-
-            actionCell.appendChild(viewButton);
-
-            row.appendChild(nameCell);
-            row.appendChild(emailCell);
-            row.appendChild(messageCell);
-            row.appendChild(actionCell);
-
-            table.appendChild(row);
-
-        });
-
-    } catch (error) {
-
-        table.innerHTML = `
-            <tr>
-                <td colspan="4" class="text-center text-danger">
-                    ${error.message}
-                </td>
-            </tr>
-        `;
-
-    }
-
-}
-
-document.getElementById("refreshInquiries")
-    .addEventListener("click", loadInquiries);
-
-loadInquiries();
-
-</script>
+    </script>
 
 </body>
 
