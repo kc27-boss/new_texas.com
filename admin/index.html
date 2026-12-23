@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | NEW TEXAS ELECTRONICS</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../stlye.css">
+</head>
+
+<body>
+
+    <h1>NEW TEXAS ELECTRONICS ADMIN</h1>
+    <div class="admin-wrapper">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <h4 class="admin-logo">NEW TEXAS</h4>
+            <p class="admin-subtitle">ELECTRONICS ADMIN</p>
+
+            <nav class="admin-nav">
+
+                <a href="#" class="active">
+                    <i class="bi bi-speedometer2"></i>
+                    Dashboard
+                </a>
+
+                <a href="#orders">
+                    <i class="bi bi-bag"></i>
+                    Orders
+                </a>
+
+                <a href="#inquiries">
+                    <i class="bi bi-envelope"></i>
+                    Inquiries
+                </a>
+
+                <a href="#products">
+                    <i class="bi bi-box-seam"></i>
+                    Products
+                </a>
+
+                <a href="#customers">
+                    <i class="bi bi-people"></i>
+                    Customers
+                </a>
+
+                <a href="#settings">
+                    <i class="bi bi-gear"></i>
+                    Settings
+                </a>
+
+            </nav>
+
+            <a href="../index.html" class="admin-back">
+                <i class="bi bi-arrow-left"></i>
+                Back to Website
+            </a>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+            <header class="admin-header">
+                <div>
+                    <h3>Dashboard Overview</h3>
+                    <p>Welcome to your business management panel.</p>
+                </div>
+
+                <div class="admin-profile d-flex align-items-center gap-3">
+
+                    <span>
+                        <i class="bi bi-person-circle"></i>
+                        Administrator
+                    </span>
+
+                    <button class="btn btn-outline-danger btn-sm" id="logoutButton">
+                        <i class="bi bi-box-arrow-right"></i>
+                        Logout
+                    </button>
+
+                </div>
+            </header>
+
+            <section class="admin-content">
+
+                <h4>Business Overview</h4>
+                <p>Monitor your store's activity from one place.</p>
+
+                <div class="row g-4 mt-2">
+
+                    <div class="col-md-4">
+                        <div class="admin-stat-card">
+                            <i class="bi bi-bag-check"></i>
+                            <h6>Total Orders</h6>
+                            <h3 id="totalOrders">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="admin-stat-card">
+                            <i class="bi bi-envelope"></i>
+                            <h6>Customer Inquiries</h6>
+                            <h3 id="totalInquiries">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="admin-stat-card">
+                            <i class="bi bi-box-seam"></i>
+                            <h6>Total Products</h6>
+                            <h3 id="totalProducts">0</h3>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+            <!-- CUSTOMER INQUIRIES -->
+            <section class="admin-content" id="inquiries">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h4>Customer Inquiries</h4>
+                        <p>Messages submitted through your website.</p>
+                    </div>
+
+                    <button class="btn btn-primary" id="refreshInquiries">
+                        <i class="bi bi-arrow-clockwise"></i>
+                        Refresh
+                    </button>
+                </div>
+
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+
+                        <div class="table-responsive">
+
+                            <table class="table table-hover align-middle">
+
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Message</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="inquiriesTable">
+
+                                    <tr>
+                                        <td colspan="4" class="text-center text-muted py-4">
+                                            Customer inquiries will appear here.
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check admin login before loading dashboard
+        (async function () {
+
+            try {
+
+                const response = await fetch("/api/admin-session", {
+                    credentials: "same-origin",
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    window.location.replace("./login.html");
+                }
+
+            } catch (error) {
+
+                window.location.replace("./login.html");
+
+            }
+
+        })();
+
+        document.getElementById("logoutButton").addEventListener("click", async function () {
+
+            const button = this;
+
+            button.disabled = true;
+            button.textContent = "Logging out...";
+
+            try {
+
+                const response = await fetch("/api/admin-logout", {
+                    method: "POST",
+                    credentials: "same-origin"
+                });
+
+                if (!response.ok) {
+                    throw new Error("Logout failed. Please try again.");
+                }
+
+                window.location.href = "./login.html";
+
+            } catch (error) {
+
+                alert(error.message);
+
+                button.disabled = false;
+                button.innerHTML = '<i class="bi bi-box-arrow-right"></i> Logout';
+
+            }
+
+        });
+
+    </script>
+    <script>
+
+async function loadInquiries() {
+
+    const table = document.getElementById("inquiriesTable");
+    const total = document.getElementById("totalInquiries");
+
+    table.innerHTML = `
+        <tr>
+            <td colspan="4" class="text-center">
+                Loading inquiries...
+            </td>
+        </tr>
+    `;
+
+    try {
+
+        const response = await fetch("/api/admin-inquiries", {
+            credentials: "same-origin",
+            cache: "no-store"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load inquiries.");
+        }
+
+        total.textContent = data.total;
+
+        if (data.inquiries.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="4" class="text-center text-muted">
+                        No customer inquiries yet.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        table.innerHTML = "";
+
+        data.inquiries.forEach(inquiry => {
+
+            const row = document.createElement("tr");
+
+            const nameCell = document.createElement("td");
+            nameCell.textContent = inquiry.name;
+
+            const emailCell = document.createElement("td");
+            emailCell.textContent = inquiry.email;
+
+            const messageCell = document.createElement("td");
+            messageCell.textContent = inquiry.message;
+
+            const actionCell = document.createElement("td");
+
+            const viewButton = document.createElement("button");
+            viewButton.className = "btn btn-sm btn-primary";
+            viewButton.textContent = "View";
+
+            viewButton.addEventListener("click", function() {
+
+                alert(
+                    "Name: " + inquiry.name +
+                    "\nEmail: " + inquiry.email +
+                    "\nPhone: " + (inquiry.phone || "Not provided") +
+                    "\nSubject: " + inquiry.subject +
+                    "\nCity: " + inquiry.city +
+                    "\nCountry: " + inquiry.country +
+                    "\n\nMessage:\n" + inquiry.message
+                );
+
+            });
+
+            actionCell.appendChild(viewButton);
+
+            row.appendChild(nameCell);
+            row.appendChild(emailCell);
+            row.appendChild(messageCell);
+            row.appendChild(actionCell);
+
+            table.appendChild(row);
+
+        });
+
+    } catch (error) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="4" class="text-center text-danger">
+                    ${error.message}
+                </td>
+            </tr>
+        `;
+
+    }
+
+}
+
+document.getElementById("refreshInquiries")
+    .addEventListener("click", loadInquiries);
+
+loadInquiries();
+
+</script>
+
+</body>
+
+</html>

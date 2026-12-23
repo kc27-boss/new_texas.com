@@ -253,3 +253,200 @@ footer { background: #000; }
     .btn,
     .card-hover { transition: none; }
 }
+/* =================================
+   NEW TEXAS ADMIN DASHBOARD
+================================= */
+
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+    background: #f4f7fb;
+}
+
+/* SIDEBAR */
+
+.admin-sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: #101d35;
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.admin-logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+
+.admin-subtitle {
+    color: #9daec9;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+}
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #c5d0e0;
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 9px;
+    transition: 0.3s;
+}
+
+.admin-nav a:hover,
+.admin-nav a.active {
+    background: #1769e0;
+    color: white;
+}
+
+.admin-nav i {
+    font-size: 19px;
+}
+
+.admin-back {
+    margin-top: auto;
+    padding: 15px;
+    color: #c5d0e0;
+    text-decoration: none;
+}
+
+.admin-back:hover {
+    color: white;
+}
+
+/* MAIN CONTENT */
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-header {
+    background: white;
+    padding: 25px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.admin-header h3 {
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #17243b;
+}
+
+.admin-header p {
+    color: #7b8798;
+    margin: 0;
+}
+
+.admin-profile {
+    color: #263954;
+    font-weight: 600;
+}
+
+.admin-profile i {
+    font-size: 24px;
+    margin-right: 7px;
+}
+
+/* DASHBOARD CONTENT */
+
+.admin-content {
+    padding: 35px;
+}
+
+.admin-content h4 {
+    font-weight: 700;
+    color: #17243b;
+}
+
+.admin-content > p {
+    color: #7b8798;
+}
+
+/* STATISTICS CARDS */
+
+.admin-stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+    border: 1px solid #edf0f5;
+    transition: 0.3s;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+}
+
+.admin-stat-card i {
+    font-size: 27px;
+    color: #1769e0;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+.admin-stat-card h6 {
+    color: #778399;
+    font-weight: 600;
+}
+
+.admin-stat-card h3 {
+    color: #17243b;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .admin-wrapper {
+        flex-direction: column;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .admin-subtitle {
+        margin-bottom: 15px;
+    }
+
+    .admin-nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .admin-back {
+        margin-top: 15px;
+    }
+
+    .admin-header {
+        padding: 20px;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .admin-content {
+        padding: 20px;
+    }
+}
