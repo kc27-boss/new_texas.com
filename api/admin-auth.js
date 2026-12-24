@@ -1,4 +1,10 @@
 const crypto = require("crypto");
+const path = require("path");
+const dotenv = require("dotenv");
+
+dotenv.config({
+    path: path.join(process.cwd(), ".env.local")
+});
 
 function verifyAdmin(req) {
     try {

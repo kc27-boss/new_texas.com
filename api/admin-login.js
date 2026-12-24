@@ -1,15 +1,15 @@
+
 const path = require("path");
 const dotenv = require("dotenv");
+const crypto = require("crypto");
 
+// Load local environment variables
 dotenv.config({
     path: path.join(process.cwd(), ".env.local")
 });
 
-const crypto = require("crypto");
-
 const SESSION_DURATION = 8 * 60 * 60 * 1000;
 
-// Create a secure session token
 function createSession() {
     const payload = {
         admin: true,
@@ -29,8 +29,6 @@ function createSession() {
 }
 
 module.exports = async (req, res) => {
-
-    // Only allow POST requests
     if (req.method !== "POST") {
         return res.status(405).json({
             success: false,
@@ -38,55 +36,81 @@ module.exports = async (req, res) => {
         });
     }
 
-    const adminPassword = process.env.ADMIN_PASSWORD;
-    const sessionSecret = process.env.ADMIN_SESSION_SECRET;
+    try {
+        const adminPassword = process.env.ADMIN_PASSWORD;
+        const sessionSecret = process.env.ADMIN_SESSION_SECRET;
 
-    // Check server configuration
-    if (!adminPassword || !sessionSecret || sessionSecret.length < 64) {
+        if (!adminPassword || !sessionSecret) {
+            return res.status(500).json({
+                success: false,
+                message: "Admin authentication is not configured."
+            });
+        }
+
+        // Read request body
+        let body = req.body;
+
+        if (typeof body === "string") {
+            try {
+                body = JSON.parse(body);
+            } catch {
+                body = {};
+            }
+        }
+
+        const password = body?.password;
+
+        if (typeof password !== "string" || password.length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Please enter your admin password."
+            });
+        }
+
+        // Compare submitted and saved passwords
+        const submitted = Buffer.from(password);
+        const saved = Buffer.from(adminPassword);
+
+        const passwordMatches =
+            submitted.length === saved.length &&
+            crypto.timingSafeEqual(submitted, saved);
+
+        if (!passwordMatches) {
+            return res.status(401).json({
+                success: false,
+                message: "Incorrect admin password."
+            });
+        }
+
+        // Generate session
+        const token = createSession();
+
+        const forwardedProtocol = (req.headers["x-forwarded-proto"] || "")
+            .split(",")[0]
+            .trim();
+        const secureCookie =
+            forwardedProtocol === "https" ||
+            req.headers["x-forwarded-ssl"] === "on" ||
+            req.socket?.encrypted
+                ? "; Secure"
+                : "";
+
+        res.setHeader(
+            "Set-Cookie",
+            `admin_session=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=28800${secureCookie}`
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: "Login successful."
+        });
+
+    } catch (error) {
+        console.error("Admin login error:", error);
+
         return res.status(500).json({
             success: false,
-            message: "Admin authentication is not configured."
+            message: "Internal server error."
         });
     }
-
-    const { password } = req.body || {};
-
-    if (typeof password !== "string" || !password) {
-        return res.status(400).json({
-            success: false,
-            message: "Please enter your admin password."
-        });
-    }
-
-    // Compare passwords safely
-    const submittedPassword = Buffer.from(password);
-    const savedPassword = Buffer.from(adminPassword);
-
-    const passwordMatches =
-        submittedPassword.length === savedPassword.length &&
-        crypto.timingSafeEqual(submittedPassword, savedPassword);
-
-    if (!passwordMatches) {
-        return res.status(401).json({
-            success: false,
-            message: "Incorrect admin password."
-        });
-    }
-
-    // Create authenticated session
-    const token = createSession();
-
-    const secureCookie = process.env.NODE_ENV === "production"
-        ? "; Secure"
-        : "";
-
-    res.setHeader(
-        "Set-Cookie",
-        `admin_session=${token}; HttpOnly; Path=/api; SameSite=Strict; Max-Age=28800${secureCookie}`
-    );
-
-    return res.status(200).json({
-        success: true,
-        message: "Admin login successful."
-    });
 };

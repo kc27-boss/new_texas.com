@@ -7,13 +7,19 @@ module.exports = async (req, res) => {
         });
     }
 
-    const secureCookie = process.env.NODE_ENV === "production"
-        ? "; Secure"
-        : "";
+    const forwardedProtocol = (req.headers["x-forwarded-proto"] || "")
+        .split(",")[0]
+        .trim();
+    const secureCookie =
+        forwardedProtocol === "https" ||
+        req.headers["x-forwarded-ssl"] === "on" ||
+        req.socket?.encrypted
+            ? "; Secure"
+            : "";
 
     res.setHeader(
         "Set-Cookie",
-        `admin_session=; HttpOnly; Path=/api; SameSite=Strict; Max-Age=0${secureCookie}`
+        `admin_session=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0${secureCookie}`
     );
 
     res.setHeader("Cache-Control", "no-store");

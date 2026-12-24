@@ -32,9 +32,9 @@
                     Dashboard
                 </a>
 
-                <a href="#orders">
-                    <i class="bi bi-bag"></i>
-                    Orders
+                <a href="#orders" class="admin-nav-link">
+                    <i class="bi bi-cart"></i>
+                    <span>Orders</span>
                 </a>
 
                 <a href="#inquiries">
@@ -92,6 +92,7 @@
 
             </header>
 
+            <!-- BUSINESS OVERVIEW -->
             <section class="admin-content">
 
                 <h4>Business Overview</h4>
@@ -119,8 +120,65 @@
                         <div class="admin-stat-card">
                             <i class="bi bi-box-seam"></i>
                             <h6>Total Products</h6>
-                            <h3 id="totalProducts">0</h3>
+                            <h3 id="totalProducts">18</h3>
                         </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- CUSTOMER ORDERS -->
+            <section class="admin-content" id="orders">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+
+                    <div>
+                        <h4>Customer Orders</h4>
+                        <p>View purchases and manage customer orders.</p>
+                    </div>
+
+                    <button class="btn btn-primary" id="refreshOrders">
+                        <i class="bi bi-arrow-clockwise"></i>
+                        Refresh Orders
+                    </button>
+
+                </div>
+
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-body">
+
+                        <div class="table-responsive">
+
+                            <table class="table table-hover align-middle">
+
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Contact</th>
+                                        <th>Total (UGX)</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="ordersTable">
+
+                                    <tr>
+                                        <td colspan="7" class="text-center text-muted py-4">
+                                            Orders will appear here.
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
                     </div>
 
                 </div>
@@ -190,7 +248,7 @@
     <script>
 
         // CHECK ADMIN LOGIN
-        (async function () {
+        async function checkAdminSession() {
 
             try {
 
@@ -200,49 +258,267 @@
                 });
 
                 if (!response.ok) {
-                    window.location.replace("./login.html");
+                    window.location.replace("./login.html?reason=session");
+                    return false;
                 }
+
+                return true;
 
             } catch (error) {
 
-                window.location.replace("./login.html");
+                window.location.replace("./login.html?reason=connection");
+                return false;
 
             }
 
-        })();
+        }
 
 
         // LOGOUT
-        document.getElementById("logoutButton").addEventListener("click", async function () {
+        document.getElementById("logoutButton")
+            .addEventListener("click", async function () {
 
-            const button = this;
+                const button = this;
 
-            button.disabled = true;
-            button.textContent = "Logging out...";
+                button.disabled = true;
+                button.textContent = "Logging out...";
+
+                try {
+
+                    const response = await fetch("/api/admin-logout", {
+                        method: "POST",
+                        credentials: "same-origin"
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("Logout failed. Please try again.");
+                    }
+
+                    window.location.href = "./login.html";
+
+                } catch (error) {
+
+                    alert(error.message);
+
+                    button.disabled = false;
+                    button.innerHTML =
+                        '<i class="bi bi-box-arrow-right"></i> Logout';
+
+                }
+
+            });
+
+
+        // LOAD CUSTOMER ORDERS
+        async function loadOrders() {
+
+            const table = document.getElementById("ordersTable");
+            const total = document.getElementById("totalOrders");
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="7" class="text-center">
+                        Loading orders...
+                    </td>
+                </tr>
+            `;
 
             try {
 
-                const response = await fetch("/api/admin-logout", {
-                    method: "POST",
-                    credentials: "same-origin"
+                const response = await fetch("/api/admin-orders", {
+                    credentials: "same-origin",
+                    cache: "no-store"
                 });
 
+                const data = await response.json();
+
                 if (!response.ok) {
-                    throw new Error("Logout failed. Please try again.");
+                    throw new Error(data.message || "Unable to load orders.");
                 }
 
-                window.location.href = "./login.html";
+                total.textContent = data.orders.length;
+
+                if (data.orders.length === 0) {
+
+                    table.innerHTML = `
+                        <tr>
+                            <td colspan="7" class="text-center text-muted">
+                                No customer orders yet.
+                            </td>
+                        </tr>
+                    `;
+
+                    return;
+                }
+
+                table.innerHTML = "";
+
+                data.orders.forEach(order => {
+
+                    const row = document.createElement("tr");
+
+                    // ORDER ID
+                    const idCell = document.createElement("td");
+                    idCell.textContent = "#" + order.id;
+
+                    // CUSTOMER
+                    const customerCell = document.createElement("td");
+                    customerCell.textContent =
+                        order.first_name + " " + order.last_name;
+
+                    // CONTACT
+                    const contactCell = document.createElement("td");
+
+                    const email = document.createElement("div");
+                    email.textContent = order.email;
+
+                    const phone = document.createElement("small");
+                    phone.className = "text-muted";
+                    phone.textContent = order.phone;
+
+                    contactCell.appendChild(email);
+                    contactCell.appendChild(phone);
+
+                    // TOTAL
+                    const totalCell = document.createElement("td");
+
+                    totalCell.textContent =
+                        "UGX " + Number(order.subtotal).toLocaleString("en-UG");
+
+                    // STATUS
+                    const statusCell = document.createElement("td");
+
+                    const statusSelect = document.createElement("select");
+                    statusSelect.className = "form-select form-select-sm";
+
+                    const statuses = [
+                        "Pending",
+                        "Confirmed",
+                        "Processing",
+                        "Shipped",
+                        "Delivered",
+                        "Cancelled"
+                    ];
+
+                    statuses.forEach(status => {
+
+                        const option = document.createElement("option");
+
+                        option.value = status;
+                        option.textContent = status;
+
+                        if (status === order.status) {
+                            option.selected = true;
+                        }
+
+                        statusSelect.appendChild(option);
+
+                    });
+
+                    statusCell.appendChild(statusSelect);
+
+                    // DATE
+                    const dateCell = document.createElement("td");
+
+                    const date = new Date(order.created_at);
+
+                    dateCell.textContent = isNaN(date.getTime())
+                        ? "Unavailable"
+                        : date.toLocaleDateString();
+
+                    // ACTION
+                    const actionCell = document.createElement("td");
+
+                    const updateButton = document.createElement("button");
+
+                    updateButton.className = "btn btn-sm btn-success";
+                    updateButton.innerHTML =
+                        '<i class="bi bi-check-circle"></i> Update';
+
+                    updateButton.addEventListener("click", async function () {
+
+                        const newStatus = statusSelect.value;
+
+                        updateButton.disabled = true;
+                        updateButton.textContent = "Updating...";
+
+                        try {
+
+                            const updateResponse = await fetch(
+                                "/api/admin-update-order?id=" +
+                                encodeURIComponent(order.id),
+                                {
+                                    method: "PATCH",
+                                    credentials: "same-origin",
+                                    headers: {
+                                        "Content-Type": "application/json"
+                                    },
+                                    body: JSON.stringify({
+                                        status: newStatus
+                                    })
+                                }
+                            );
+
+                            const updateData = await updateResponse.json();
+
+                            if (!updateResponse.ok) {
+                                throw new Error(
+                                    updateData.message ||
+                                    "Unable to update order."
+                                );
+                            }
+
+                            order.status = newStatus;
+
+                            alert("Order status updated successfully!");
+
+                        } catch (error) {
+
+                            alert(error.message);
+
+                        } finally {
+
+                            updateButton.disabled = false;
+
+                            updateButton.innerHTML =
+                                '<i class="bi bi-check-circle"></i> Update';
+
+                        }
+
+                    });
+
+                    actionCell.appendChild(updateButton);
+
+                    // ADD CELLS TO ROW
+                    row.appendChild(idCell);
+                    row.appendChild(customerCell);
+                    row.appendChild(contactCell);
+                    row.appendChild(totalCell);
+                    row.appendChild(statusCell);
+                    row.appendChild(dateCell);
+                    row.appendChild(actionCell);
+
+                    table.appendChild(row);
+
+                });
 
             } catch (error) {
 
-                alert(error.message);
+                table.innerHTML = "";
 
-                button.disabled = false;
-                button.innerHTML = '<i class="bi bi-box-arrow-right"></i> Logout';
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+
+                cell.colSpan = 7;
+                cell.className = "text-center text-danger";
+                cell.textContent = error.message;
+
+                row.appendChild(cell);
+                table.appendChild(row);
 
             }
 
-        });
+        }
 
 
         // LOAD CUSTOMER INQUIRIES
@@ -269,7 +545,9 @@
                 const data = await response.json();
 
                 if (!response.ok) {
-                    throw new Error(data.message || "Unable to load inquiries.");
+                    throw new Error(
+                        data.message || "Unable to load inquiries."
+                    );
                 }
 
                 total.textContent = data.total;
@@ -312,7 +590,8 @@
                     const viewButton = document.createElement("button");
 
                     viewButton.className = "btn btn-sm btn-primary me-2";
-                    viewButton.innerHTML = '<i class="bi bi-eye"></i> View';
+                    viewButton.innerHTML =
+                        '<i class="bi bi-eye"></i> View';
 
                     viewButton.addEventListener("click", function () {
 
@@ -333,13 +612,15 @@
                     const deleteButton = document.createElement("button");
 
                     deleteButton.className = "btn btn-sm btn-danger";
-                    deleteButton.innerHTML = '<i class="bi bi-trash"></i> Delete';
+                    deleteButton.innerHTML =
+                        '<i class="bi bi-trash"></i> Delete';
 
                     deleteButton.addEventListener("click", async function () {
 
                         const confirmDelete = confirm(
                             "Are you sure you want to delete this inquiry from " +
-                            inquiry.name + "?\n\nThis action cannot be undone."
+                            inquiry.name +
+                            "?\n\nThis action cannot be undone."
                         );
 
                         if (!confirmDelete) {
@@ -365,13 +646,13 @@
 
                             if (!deleteResponse.ok) {
                                 throw new Error(
-                                    deleteData.message || "Unable to delete inquiry."
+                                    deleteData.message ||
+                                    "Unable to delete inquiry."
                                 );
                             }
 
                             alert("Inquiry deleted successfully!");
 
-                            // REFRESH TABLE
                             await loadInquiries();
 
                         } catch (error) {
@@ -379,7 +660,9 @@
                             alert(error.message);
 
                             deleteButton.disabled = false;
-                            deleteButton.innerHTML = '<i class="bi bi-trash"></i> Delete';
+
+                            deleteButton.innerHTML =
+                                '<i class="bi bi-trash"></i> Delete';
 
                         }
 
@@ -417,13 +700,27 @@
         }
 
 
-        // REFRESH BUTTON
+        // REFRESH BUTTONS
+        document.getElementById("refreshOrders")
+            .addEventListener("click", loadOrders);
+
         document.getElementById("refreshInquiries")
             .addEventListener("click", loadInquiries);
 
 
-        // LOAD INQUIRIES WHEN PAGE OPENS
-        loadInquiries();
+        // START DASHBOARD AFTER LOGIN CHECK
+        (async function () {
+
+            const authenticated = await checkAdminSession();
+
+            if (!authenticated) {
+                return;
+            }
+
+            loadOrders();
+            loadInquiries();
+
+        })();
 
     </script>
 
